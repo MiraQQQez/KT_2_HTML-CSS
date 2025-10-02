@@ -1,0 +1,126 @@
+/*
+ * Стили для навигации
+ * © 2024 Igor Silin. Все права защищены.
+ */
+
+nav {
+    @include slide-up(1.2s, 40px);
+    
+    ul {
+        @include flex-center;
+        flex-wrap: wrap;
+        gap: $spacing-lg;
+        padding: 0;
+        margin: 0;
+        
+        @include respond-to(tablet) {
+            gap: $spacing-md;
+        }
+        
+        @include respond-to(mobile) {
+            flex-direction: column;
+            gap: $spacing-sm;
+        }
+    }
+    
+    li {
+        list-style: none;
+        margin: 0;
+        
+        &::before {
+            display: none; // Убираем стандартные маркеры
+        }
+    }
+    
+    a {
+        @include button-base;
+        @include glass-effect;
+        padding: $spacing-md $spacing-lg;
+        color: $color-text-primary;
+        font-weight: $font-weight-medium;
+        font-size: $font-size-base;
+        border-radius: $border-radius-xl;
+        position: relative;
+        overflow: hidden;
+        
+        @include respond-to(mobile) {
+            padding: $spacing-sm $spacing-md;
+            font-size: $font-size-sm;
+        }
+        
+        // Эффект подсветки при наведении
+        &::before {
+            @include pseudo;
+            @include cover;
+            background: $gradient-accent;
+            opacity: 0;
+            transition: opacity $transition-base;
+            z-index: -1;
+        }
+        
+        // Декоративная граница
+        &::after {
+            @include pseudo;
+            @include cover;
+            border: 2px solid transparent;
+            border-radius: $border-radius-xl;
+            background: linear-gradient($color-bg-secondary, $color-bg-secondary) padding-box,
+                       $gradient-accent border-box;
+            z-index: -2;
+        }
+        
+        &:hover {
+            color: $color-text-primary;
+            transform: translateY(-3px);
+            @include glow-effect($color-accent, 0.6);
+            
+            &::before {
+                opacity: 0.1;
+            }
+        }
+        
+        &:active {
+            transform: translateY(-1px);
+        }
+        
+        // Активная ссылка (можно добавить класс .active)
+        &.active,
+        &:target {
+            background: rgba($color-accent, 0.2);
+            color: $color-accent;
+            
+            &::before {
+                opacity: 0.2;
+            }
+        }
+        
+        // Фокус для доступности
+        &:focus {
+            outline: 2px solid $color-accent;
+            outline-offset: 4px;
+        }
+    }
+}
+
+// Анимация появления навигационных элементов
+nav ul li {
+    opacity: 0;
+    animation: slideInNav 0.6s ease-out forwards;
+    
+    @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.1}s;
+        }
+    }
+}
+
+@keyframes slideInNav {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,33 @@
+/*
+ * Стили для основного контента
+ * © 2024 Igor Silin. Все права защищены.
+ */
+
+main {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: $spacing-3xl $spacing-md;
+    
+    @include respond-to(tablet) {
+        padding: $spacing-2xl $spacing-md;
+    }
+    
+    @include respond-to(mobile) {
+        padding: $spacing-xl $spacing-sm;
+    }
+    
+    // Плавное появление контента
+    opacity: 0;
+    animation: fadeInMain 1s ease-out 0.5s forwards;
+}
+
+@keyframes fadeInMain {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

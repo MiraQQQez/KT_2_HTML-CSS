@@ -1,0 +1,297 @@
+/*
+ * Стили для секций контента
+ * © 2024 Igor Silin. Все права защищены.
+ */
+
+section {
+    margin-bottom: $spacing-3xl;
+    position: relative;
+    
+    @include respond-to(tablet) {
+        margin-bottom: $spacing-2xl;
+    }
+    
+    @include respond-to(mobile) {
+        margin-bottom: $spacing-xl;
+    }
+    
+    // Плавное появление секций при прокрутке
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+    
+    &.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    // Декоративный элемент для разделения секций
+    &:not(:last-child)::after {
+        @include pseudo;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba($color-accent, 0.3) 20%,
+            rgba($color-accent, 0.8) 50%,
+            rgba($color-accent, 0.3) 80%,
+            transparent 100%
+        );
+        bottom: -#{$spacing-xl};
+        left: 0;
+    }
+}
+
+// === СЕКЦИЯ "О ГРУППЕ" ===
+#about {
+    article {
+        @include card-base;
+        margin-bottom: $spacing-lg;
+        
+        p {
+            &:first-child {
+                position: relative;
+                
+                // Декоративная кавычка
+                &::before {
+                    content: '"';
+                    font-size: $font-size-5xl;
+                    color: $color-accent;
+                    position: absolute;
+                    top: -20px;
+                    left: -30px;
+                    font-family: $font-family-heading;
+                    opacity: 0.3;
+                    z-index: -1;
+                }
+            }
+        }
+    }
+}
+
+// === СЕКЦИЯ ИСТОРИИ ===
+#history {
+    article {
+        @include card-base;
+        margin-bottom: $spacing-xl;
+        position: relative;
+        
+        // Временная линия
+        &::before {
+            @include pseudo;
+            width: 4px;
+            height: calc(100% + #{$spacing-xl});
+            background: $gradient-accent;
+            left: -30px;
+            top: 0;
+            border-radius: $border-radius-sm;
+            
+            @include respond-to(tablet) {
+                display: none;
+            }
+        }
+        
+        // Точка на временной линии
+        &::after {
+            @include pseudo;
+            width: 16px;
+            height: 16px;
+            background: $color-accent;
+            border: 3px solid $color-bg-primary;
+            border-radius: $border-radius-full;
+            left: -38px;
+            top: $spacing-lg;
+            @include glow-effect($color-accent, 0.5);
+            
+            @include respond-to(tablet) {
+                display: none;
+            }
+        }
+        
+        h3 {
+            color: $color-accent;
+            margin-bottom: $spacing-md;
+            
+            // Стилизация годов в заголовках
+            &::first-letter {
+                font-size: 1.2em;
+                color: $color-accent;
+            }
+        }
+        
+        ul {
+            li {
+                position: relative;
+                padding-left: $spacing-lg;
+                
+                &::before {
+                    content: '📅';
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                }
+                
+                strong {
+                    color: $color-accent;
+                    font-family: $font-family-accent;
+                }
+            }
+        }
+    }
+}
+
+// === СЕКЦИЯ УЧАСТНИКОВ ===
+#members {
+    article {
+        @include card-base;
+        margin-bottom: $spacing-lg;
+        
+        h3 {
+            text-align: center;
+            margin-bottom: $spacing-lg;
+            
+            &::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        
+        dl {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: $spacing-sm $spacing-md;
+            align-items: baseline;
+            
+            @include respond-to(mobile) {
+                grid-template-columns: 1fr;
+                gap: $spacing-xs;
+            }
+            
+            dt {
+                font-weight: $font-weight-bold;
+                color: $color-accent;
+                
+                strong {
+                    color: inherit;
+                }
+            }
+            
+            dd {
+                color: $color-text-primary;
+                margin: 0;
+                
+                @include respond-to(mobile) {
+                    margin-bottom: $spacing-sm;
+                    padding-left: $spacing-md;
+                    border-left: 2px solid $color-accent;
+                }
+            }
+        }
+    }
+}
+
+// === СЕКЦИЯ ДИСКОГРАФИИ ===
+#discography {
+    article {
+        margin-bottom: $spacing-xl;
+        
+        h3 {
+            text-align: center;
+            margin-bottom: $spacing-xl;
+            
+            &::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        
+        aside {
+            @include card-base;
+            margin-bottom: $spacing-lg;
+            position: relative;
+            overflow: hidden;
+            
+            // Декоративный элемент для альбомов
+            &::before {
+                @include pseudo;
+                width: 60px;
+                height: 60px;
+                background: $gradient-accent;
+                border-radius: $border-radius-full;
+                top: $spacing-md;
+                right: $spacing-md;
+                opacity: 0.1;
+                z-index: -1;
+            }
+            
+            h4 {
+                color: $color-accent;
+                font-size: $font-size-xl;
+                margin-bottom: $spacing-md;
+                
+                &::after {
+                    display: none;
+                }
+            }
+            
+            p {
+                margin-bottom: $spacing-sm;
+                
+                strong {
+                    color: $color-text-accent;
+                    margin-right: $spacing-xs;
+                }
+                
+                &:last-child {
+                    font-style: italic;
+                    color: $color-text-secondary;
+                    margin-top: $spacing-md;
+                    padding-top: $spacing-md;
+                    border-top: 1px solid rgba($color-accent, 0.3);
+                }
+            }
+        }
+    }
+}
+
+// === СЕКЦИЯ НАСЛЕДИЯ ===
+#legacy {
+    article {
+        @include card-base;
+        margin-bottom: $spacing-lg;
+        
+        h3 {
+            margin-bottom: $spacing-lg;
+        }
+        
+        // Стили для цитаты уже определены в typography
+        blockquote {
+            margin: $spacing-lg 0;
+        }
+        
+        ol {
+            li {
+                padding: $spacing-sm;
+                margin-bottom: $spacing-sm;
+                background: rgba($color-accent, 0.1);
+                border-radius: $border-radius-md;
+                border-left: 4px solid $color-accent;
+                
+                &::before {
+                    background: $color-accent;
+                    color: $color-bg-primary;
+                    border-radius: $border-radius-full;
+                    width: 24px;
+                    height: 24px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: $font-size-sm;
+                    font-weight: $font-weight-bold;
+                    margin-right: $spacing-sm;
+                }
+            }
+        }
+    }
+}

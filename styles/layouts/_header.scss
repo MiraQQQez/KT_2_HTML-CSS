@@ -1,0 +1,95 @@
+/*
+ * Стили для заголовка страницы
+ * © 2024 Igor Silin. Все права защищены.
+ */
+
+header {
+    background: $gradient-dark;
+    padding: $spacing-3xl $spacing-md;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    
+    // Декоративный фон с псевдоэлементами
+    &::before {
+        @include pseudo;
+        @include cover;
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 50%),
+            radial-gradient(circle at 80% 50%, rgba(255, 215, 0, 0.2) 0%, transparent 50%);
+        z-index: -1;
+    }
+    
+    // Анимированные частицы
+    &::after {
+        @include pseudo;
+        @include cover;
+        background-image: 
+            radial-gradient(2px 2px at 20px 30px, rgba(255, 215, 0, 0.3), transparent),
+            radial-gradient(2px 2px at 40px 70px, rgba(139, 0, 0, 0.4), transparent),
+            radial-gradient(1px 1px at 90px 40px, rgba(255, 215, 0, 0.6), transparent),
+            radial-gradient(1px 1px at 130px 80px, rgba(139, 0, 0, 0.3), transparent);
+        background-repeat: repeat;
+        background-size: 150px 100px;
+        animation: float 20s linear infinite;
+        z-index: -1;
+    }
+    
+    @include respond-to(tablet) {
+        padding: $spacing-2xl $spacing-md;
+    }
+    
+    @include respond-to(mobile) {
+        padding: $spacing-xl $spacing-sm;
+    }
+    
+    h1 {
+        @include slide-up(0.8s);
+        position: relative;
+        z-index: 1;
+        
+        // Эффект свечения для заголовка
+        &:hover {
+            @include glow-effect($color-accent, 0.8);
+        }
+    }
+    
+    // Подзаголовок
+    > p {
+        font-size: $font-size-xl;
+        color: $color-text-secondary;
+        margin-bottom: $spacing-2xl;
+        font-style: italic;
+        @include slide-up(1s, 30px);
+        
+        @include respond-to(tablet) {
+            font-size: $font-size-lg;
+            margin-bottom: $spacing-xl;
+        }
+        
+        @include respond-to(mobile) {
+            font-size: $font-size-base;
+            margin-bottom: $spacing-lg;
+        }
+    }
+}
+
+// Анимация плавающих частиц
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 1;
+    }
+    33% {
+        transform: translateY(-30px) rotate(120deg);
+        opacity: 0.8;
+    }
+    66% {
+        transform: translateY(-60px) rotate(240deg);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
